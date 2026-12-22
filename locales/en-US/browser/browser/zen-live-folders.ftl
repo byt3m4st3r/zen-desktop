@@ -100,5 +100,42 @@ zen-live-folder-github-issues =
 zen-live-folder-github-option-repo-list-note =
     .label = This list is generated based on your currently active pull requests.
 
+zen-live-folder-jira-issues =
+    .label = Jira Issues
+
+zen-live-folder-jira-prompt-server-url = Please enter the Jira server URL (https)
+
+zen-live-folder-jira-invalid-url-title = Failed to create the Live Folder
+zen-live-folder-jira-invalid-url-description = The Jira server URL is invalid. Use an https address without a user name or password
+
+zen-live-folder-jira-option-assigned-self =
+    .label = Assigned to Me
+
+zen-live-folder-jira-option-reported-self =
+    .label = Reported by Me
+
+zen-live-folder-jira-option-watching-self =
+    .label = Watched by Me
+
+zen-live-folder-jira-option-status-todo =
+    .label = To Do
+
+zen-live-folder-jira-option-status-in-progress =
+    .label = In Progress
+
+zen-live-folder-jira-option-project-filter =
+    .label = Projects
+
+zen-live-folder-jira-option-project =
+    .label = { $project }
+
+zen-live-folder-jira-no-auth =
+    .label = Not signed in to Jira
+    .tooltiptext = Sign back in to Jira.
+
+zen-live-folder-jira-no-filter =
+    .label = Filter is not set
+    .tooltiptext = No filter set, nothing will be fetched.
+
 zen-live-folders-promotion-title = Live Folder Created!
-zen-live-folders-promotion-description = Latest content from your RSS feeds or GitHub pull requests will appear here automatically.
+zen-live-folders-promotion-description = Latest content from your RSS feeds, GitHub pull requests or Jira issues will appear here automatically.

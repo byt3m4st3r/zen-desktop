@@ -52,6 +52,14 @@ interface LiveFolderProvider {
 - **Configuration**:
   - `username`: GitHub username.
 
+#### `JiraLiveFolderProvider`
+
+- **Description**: Updates live folder contents from the open Jira issues of the signed-in user. Supports Jira Server and Data Center (REST API v2). Jira Cloud is not supported.
+- **Configuration**:
+  - `url`: https URL of the Jira server. It can include a context path.
+  - `options`: `assignedMe`, `reportedMe`, `watching` (combined with OR), `todo`, `inProgress`, and `projectExcludes`.
+- **Authentication**: Uses the cookies of the space container. A 401 response or a redirect to the login page shows the "Not signed in" error.
+
 #### `RestAPILiveFolderProvider`
 
 - **Description**: Updates live folder contents from a REST API endpoint.

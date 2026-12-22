@@ -29,6 +29,10 @@ const providers = [
     path: "resource:///modules/zen/GithubLiveFolder.sys.mjs",
     module: "nsGithubLiveFolderProvider",
   },
+  {
+    path: "resource:///modules/zen/JiraLiveFolder.sys.mjs",
+    module: "nsJiraLiveFolderProvider",
+  },
 ];
 
 class nsZenLiveFoldersManager extends nsZenProviderManager {
@@ -131,6 +135,10 @@ class nsZenLiveFoldersManager extends nsZenProviderManager {
           }
           case "zen-live-folder-github-issues": {
             this.createFolder("github:issues");
+            break;
+          }
+          case "zen-live-folder-jira-issues": {
+            this.createFolder("jira:issues");
             break;
           }
           case "zen-live-folder-type-rss": {
@@ -264,6 +272,20 @@ class nsZenLiveFoldersManager extends nsZenProviderManager {
 
         label = message.attributes[0].value;
         icon = "chrome://browser/skin/zen-icons/selectable/logo-github.svg";
+        break;
+      }
+      case "jira": {
+        url = await ProviderClass.promptForServerUrl(this.window);
+        if (!url) {
+          return -1;
+        }
+
+        const [message] = await lazy.l10n.formatMessages([
+          { id: "zen-live-folder-jira-issues" },
+        ]);
+
+        label = message.attributes[0].value;
+        icon = "chrome://browser/skin/zen-icons/selectable/logo-jira.svg";
         break;
       }
     }

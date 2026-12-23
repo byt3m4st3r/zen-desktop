@@ -20,6 +20,8 @@ const ICON = "chrome://browser/content/zen-images/favicons/azure-devops.svg";
 const ANONYMOUS_USER_ID = "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa";
 const MAX_PULL_REQUESTS = 100;
 const FILTERS = ["mine", "review", "both"];
+// Microsoft sites on visualstudio.com that are not organizations.
+const NOT_ORGANIZATIONS = ["app", "code", "devblogs", "marketplace", "www"];
 
 export class nsAzureDevOpsLiveFolderProvider extends nsZenLiveFolderProvider {
   static type = "azure-devops";
@@ -31,12 +33,7 @@ export class nsAzureDevOpsLiveFolderProvider extends nsZenLiveFolderProvider {
     this.state.options = state.options ?? {};
   }
 
-  /**
-   * Cuts any cloud Azure DevOps address down to its organization URL.
-   *
-   * @param {string} input
-   * @returns {string|null} Null if the address is not in an organization.
-   */
+  // Get the organization URL from a cloud Azure DevOps address, or null.
   static parseOrganizationUrl(input) {
     const raw = (input ?? "").trim();
     let url;
@@ -55,7 +52,9 @@ export class nsAzureDevOpsLiveFolderProvider extends nsZenLiveFolderProvider {
       return organization ? `https://dev.azure.com/${organization}` : null;
     }
 
-    if (url.hostname.endsWith(".visualstudio.com")) {
+    const [, organization] =
+      url.hostname.match(/^([^.]+)\.visualstudio\.com$/) ?? [];
+    if (organization && !NOT_ORGANIZATIONS.includes(organization)) {
       return `https://${url.hostname}`;
     }
 

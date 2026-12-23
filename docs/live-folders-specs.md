@@ -62,7 +62,7 @@ interface LiveFolderProvider {
 - **Limits**:
   - Azure DevOps Server is not supported.
   - Reviews requested from a team are not listed.
-  - Each filter lists at most 100 pull requests.
+  - Each search reads at most 100 pull requests. Drafts and voted reviews count toward this limit.
 
 #### `RestAPILiveFolderProvider`
 

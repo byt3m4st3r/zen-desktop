@@ -124,4 +124,4 @@ zen-live-folder-azure-devops-invalid-url-title = Failed to create the Live Folde
 zen-live-folder-azure-devops-invalid-url-description = Use a dev.azure.com or visualstudio.com organization URL
 
 zen-live-folders-promotion-title = Live Folder Created!
-zen-live-folders-promotion-description = Latest content from your RSS feeds or GitHub pull requests will appear here automatically.
+zen-live-folders-promotion-content = Latest content from your RSS feeds or pull requests will appear here automatically.

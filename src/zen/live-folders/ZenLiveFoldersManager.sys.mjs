@@ -381,7 +381,7 @@ class nsZenLiveFoldersManager extends nsZenProviderManager {
                 string_id: "zen-live-folders-promotion-title",
               },
               subtitle: {
-                string_id: "zen-live-folders-promotion-description",
+                string_id: "zen-live-folders-promotion-content",
               },
             },
           },

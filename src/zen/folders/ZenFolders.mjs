@@ -79,6 +79,10 @@ class nsZenFolders extends nsZenDOMOperatedFeature {
              command="cmd_zenNewLiveFolder"
              image="chrome://browser/skin/zen-icons/selectable/logo-github.svg" />
            <menuitem
+             data-l10n-id="zen-live-folder-azure-devops-pull-requests"
+             command="cmd_zenNewLiveFolder"
+             image="chrome://browser/skin/zen-icons/selectable/logo-azure-devops.svg" />
+           <menuitem
              data-l10n-id="zen-live-folder-type-rss"
              command="cmd_zenNewLiveFolder"
              image="chrome://browser/skin/zen-icons/selectable/logo-rss.svg"/>

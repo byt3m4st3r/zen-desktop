@@ -100,5 +100,28 @@ zen-live-folder-github-issues =
 zen-live-folder-github-option-repo-list-note =
     .label = This list is generated based on your currently active pull requests.
 
+zen-live-folder-azure-devops-pull-requests =
+    .label = Azure DevOps Pull Requests
+
+zen-live-folder-azure-devops-option-filter =
+    .label = Filter
+
+zen-live-folder-azure-devops-filter-mine =
+    .label = My Pull Requests
+
+zen-live-folder-azure-devops-filter-review =
+    .label = My Review Requests
+
+zen-live-folder-azure-devops-filter-both =
+    .label = Both
+
+zen-live-folder-azure-devops-no-auth =
+    .label = Not signed in to Azure DevOps
+    .tooltiptext = Sign back in to Azure DevOps.
+
+zen-live-folder-azure-devops-prompt-url = Please enter the Azure DevOps organization URL
+zen-live-folder-azure-devops-invalid-url-title = Failed to create the Live Folder
+zen-live-folder-azure-devops-invalid-url-description = Use a dev.azure.com or visualstudio.com organization URL
+
 zen-live-folders-promotion-title = Live Folder Created!
 zen-live-folders-promotion-description = Latest content from your RSS feeds or GitHub pull requests will appear here automatically.

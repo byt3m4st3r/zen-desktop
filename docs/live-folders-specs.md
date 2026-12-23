@@ -52,6 +52,18 @@ interface LiveFolderProvider {
 - **Configuration**:
   - `username`: GitHub username.
 
+#### `AzureDevOpsLiveFolderProvider`
+
+- **Description**: Updates live folder contents from the active pull requests of an Azure DevOps organization.
+- **Configuration**:
+  - `url`: Organization URL, `https://dev.azure.com/<org>` or `https://<org>.visualstudio.com`.
+  - `options.filter`: `mine`, `review` (no vote yet, drafts excluded) or `both` (default).
+- **Authentication**: The Azure DevOps session of the space's container. No token is stored.
+- **Limits**:
+  - Azure DevOps Server is not supported.
+  - Reviews requested from a team are not listed.
+  - Each filter lists at most 100 pull requests.
+
 #### `RestAPILiveFolderProvider`
 
 - **Description**: Updates live folder contents from a REST API endpoint.

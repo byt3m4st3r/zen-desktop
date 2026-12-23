@@ -29,6 +29,10 @@ const providers = [
     path: "resource:///modules/zen/GithubLiveFolder.sys.mjs",
     module: "nsGithubLiveFolderProvider",
   },
+  {
+    path: "resource:///modules/zen/AzureDevOpsLiveFolder.sys.mjs",
+    module: "nsAzureDevOpsLiveFolderProvider",
+  },
 ];
 
 class nsZenLiveFoldersManager extends nsZenProviderManager {
@@ -131,6 +135,10 @@ class nsZenLiveFoldersManager extends nsZenProviderManager {
           }
           case "zen-live-folder-github-issues": {
             this.createFolder("github:issues");
+            break;
+          }
+          case "zen-live-folder-azure-devops-pull-requests": {
+            this.createFolder("azure-devops");
             break;
           }
           case "zen-live-folder-type-rss": {
@@ -255,6 +263,26 @@ class nsZenLiveFoldersManager extends nsZenProviderManager {
         label = metadata.label;
         icon = metadata.icon;
 
+        break;
+      }
+      case "azure-devops": {
+        url = await ProviderClass.promptForOrganizationUrl(
+          this.window,
+          ProviderClass.parseOrganizationUrl(
+            this.window.gBrowser.selectedBrowser.currentURI.spec
+          ) ?? ""
+        );
+        if (!url) {
+          return -1;
+        }
+
+        const [message] = await lazy.l10n.formatMessages([
+          { id: "zen-live-folder-azure-devops-pull-requests" },
+        ]);
+
+        label = message.attributes[0].value;
+        icon =
+          "chrome://browser/skin/zen-icons/selectable/logo-azure-devops.svg";
         break;
       }
       case "github": {

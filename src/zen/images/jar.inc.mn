@@ -17,6 +17,7 @@
         content/browser/zen-images/downloads/archive.svg                        (../../zen/images/downloads/archive.svg)
 
         # FavIcons for startup
+        content/browser/zen-images/favicons/azure-devops.svg                    (../../zen/images/favicons/azure-devops.svg)
         content/browser/zen-images/favicons/calendar.svg                        (../../zen/images/favicons/calendar.svg)
         content/browser/zen-images/favicons/discord.svg                         (../../zen/images/favicons/discord.svg)
         content/browser/zen-images/favicons/figma.svg                           (../../zen/images/favicons/figma.svg)
